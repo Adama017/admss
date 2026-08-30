@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Academy · Centre de formation</title>
+  <!-- Font Awesome 6 (gratuit) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    }
+    body {
+      background: #f8faff;
+      color: #1e293b;
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    /* HEADER */
+    header {
+      background: linear-gradient(135deg, #e21bb0 0%, #1d3b66 100%);
+      color: white;
+      padding: 20px 0;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+    }
+    .header-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .logo {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    .logo i {
+      color: #facc15;
+      margin-right: 8px;
+    }
+    .counter-badge {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(6px);
+      padding: 10px 22px;
+      border-radius: 60px;
+      border: 1px solid rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 500;
+    }
+    .counter-badge i {
+      font-size: 1.6rem;
+      color: #facc15;
+    }
+    .counter-number {
+      font-size: 2rem;
+      font-weight: 700;
+      background: #facc15;
+      color: #0b1a33;
+      padding: 0 12px;
+      border-radius: 40px;
+      line-height: 1.4;
+      min-width: 50px;
+      text-align: center;
+    }
+    /* sections */
+    section {
+      padding: 60px 0;
+      border-bottom: 1px solid #e9eef3;
+    }
+    section:last-of-type {
+      border-bottom: none;
+    }
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 600;
+      margin-bottom: 40px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-title i {
+      color: #2563eb;
+      font-size: 2rem;
+    }
+    /* cartes formation */
+    .formation-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+    .formation-card {
+      background: white;
+      border-radius: 28px;
+      padding: 28px 20px 20px;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.04);
+      transition: 0.3s ease;
+      border: 1px solid #eef2f7;
+      display: flex;
+      flex-direction: column;
+    }
+    .formation-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 40px rgba(0, 27, 65, 0.08);
+      border-color: #cbd9f0;
+    }
+    .formation-icon {
+      font-size: 2.4rem;
+      color: #2563eb;
+      margin-bottom: 12px;
+    }
+    .formation-name {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .formation-meta {
+      display: flex;
+      justify-content: space-between;
+      margin: 15px 0 5px;
+      color: #334155;
+      font-weight: 500;
+      background: #f1f6fd;
+      padding: 10px 14px;
+      border-radius: 40px;
+    }
+    .formation-meta span i {
+      margin-right: 6px;
+      color: #2563eb;
+    }
+    .formation-desc {
+      color: #475569;
+      font-size: 0.95rem;
+      margin: 10px 0 6px;
+    }
+    .badge-format {
+      margin-top: auto;
+      background: #e6edf8;
+      padding: 8px 14px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1e3a6b;
+      align-self: flex-start;
+    }
+    /* formateurs */
+    .trainer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+    }
+    .trainer-card {
+      background: white;
+      padding: 25px 20px;
+      border-radius: 30px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.02);
+      border: 1px solid #eef2f7;
+    }
+    .trainer-card i {
+      font-size: 3rem;
+      color: #1d3b66;
+      background: #eef4ff;
+      padding: 18px;
+      border-radius: 60px;
+      margin-bottom: 12px;
+    }
+    .trainer-name {
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    .trainer-spec {
+      color: #3b5e8a;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+    /* calendrier */
+    .calendar-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px 25px;
+      background: white;
+      padding: 25px 30px;
+      border-radius: 40px;
+      border: 1px solid #e2eaf5;
+    }
+    .session-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f6faff;
+      padding: 8px 20px 8px 16px;
+      border-radius: 60px;
+      font-weight: 500;
+    }
+    .session-item i {
+      color: #2563eb;
+      font-size: 1.2rem;
+    }
+    .session-date {
+      background: #0b1a33;
+      color: white;
+      padding: 2px 14px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+    }
+    /* formulaire */
+    .form-card {
+      background: white;
+      border-radius: 36px;
+      padding: 40px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+      border: 1px solid #dfe8f3;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 5px;
+    }
+    .form-group input, 
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border: 1px solid #d7e0eb;
+      border-radius: 40px;
+      font-size: 1rem;
+      background: #fbfdff;
+      transition: 0.2s;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #2563eb;
+      box-shadow: 0 0 0 4px rgba(235, 37, 186, 0.1);
+    }
+    .btn-primary {
+      background: #0b1a33;
+      color: white;
+      border: none;
+      padding: 16px 36px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      width: 100%;
+    }
+    .btn-primary:hover {
+      background: #d10fb1;
+      transform: scale(1.01);
+    }
+    /* FAQ interactive */
+    .faq-list {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .faq-item {
+      background: white;
+      border-radius: 30px;
+      padding: 12px 24px;
+      border: 1px solid #e3ebf5;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+    .faq-item.active {
+      border-color: #2563eb;
+      background: #f6fbff;
+    }
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 1.15rem;
+      padding: 10px 0;
+    }
+    .faq-question i {
+      color: #2563eb;
+      transition: 0.3s;
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.2s;
+      color: #2c3e5a;
+      padding: 0 4px;
+    }
+    .faq-item.active .faq-answer {
+      max-height: 180px;
+      padding: 12px 4px 16px;
+    }
+    .faq-item.active .faq-question i {
+      transform: rotate(180deg);
+    }
+    /* footer */
+    footer {
+      background: #330b1c;
+      color: #b6cae5;
+      padding: 28px 0;
+      text-align: center;
+      margin-top: 20px;
+    }
+    footer i {
+      color: #facc15;
+    }
+    /* responsive */
+    @media (max-width: 640px) {
+      .header-flex { flex-direction: column; align-items: stretch; }
+      .counter-badge { justify-content: center; }
+      .section-title { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-flex">
+      <div class="logo">
+        <i class="fas fa-graduation-cap"></i> Digital Academy
+      </div>
+      <div class="counter-badge">
+        <i class="fas fa-book-open"></i>
+        <span>Formations</span>
+        <span class="counter-number" id="formationCounter">0</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- SECTION FORMATIONS -->
+    <section>
+      <div class="section-title">
+        <i class="fas fa-laptop-code"></i> Nos formations
+      </div>
+      <div class="formation-grid" id="formationGrid">
+        <!-- Les cartes seront injectées par JS pour un comptage automatique -->
+      </div>
+    </section>
+
+    <!-- FORMATEURS -->
+    <section>
+      <div class="section-title">
+        <i class="fas fa-chalkboard-teacher"></i> Formateurs experts
+      </div>
+      <div class="trainer-grid">
+        <div class="trainer-card"><i class="fas fa-user-tie"></i><div class="trainer-name">Sophie Martin</div><div class="trainer-spec">Dev Web · JS</div></div>
+        <div class="trainer-card"><i class="fas fa-user-graduate"></i><div class="trainer-name">Karim Benali</div><div class="trainer-spec">Infographie · UI</div></div>
+        <div class="trainer-card"><i class="fas fa-user-cog"></i><div class="trainer-name">Léa Dubois</div><div class="trainer-spec">Marketing digital</div></div>
+        <div class="trainer-card"><i class="fas fa-user-shield"></i><div class="trainer-name">Marc Weber</div><div class="trainer-spec">Cybersécurité</div></div>
+        <div class="trainer-card"><i class="fas fa-user-check"></i><div class="trainer-name">Claire Moreau</div><div class="trainer-spec">Bureautique & outils</div></div>
+      </div>
+    </section>
+
+    <!-- CALENDRIER DES SESSIONS -->
+    <section>
+      <div class="section-title">
+        <i class="fas fa-calendar-alt"></i> Calendrier des sessions
+      </div>
+      <div class="calendar-grid">
+        <div class="session-item"><i class="fas fa-code"></i> HTML/CSS/JS <span class="session-date">12 Oct</span></div>
+        <div class="session-item"><i class="fas fa-paint-brush"></i> Infographie <span class="session-date">19 Oct</span></div>
+        <div class="session-item"><i class="fas fa-chart-line"></i> Marketing digital <span class="session-date">26 Oct</span></div>
+        <div class="session-item"><i class="fas fa-shield-alt"></i> Cybersécurité <span class="session-date">02 Nov</span></div>
+        <div class="session-item"><i class="fas fa-file-excel"></i> Bureautique <span class="session-date">09 Nov</span></div>
+      </div>
+    </section>
+
+    <!-- FORMULAIRE D'INSCRIPTION -->
+    <section>
+      <div class="section-title">
+        <i class="fas fa-pen-to-square"></i> Inscription
+      </div>
+      <div class="form-card">
+        <form id="inscriptionForm">
+          <div class="form-group">
+            <label>Nom complet</label>
+            <input type="text" placeholder="Votre nom" required>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="email@exemple.com" required>
+          </div>
+          <div class="form-group">
+            <label>Formation choisie</label>
+            <select>
+              <option>HTML/CSS/JavaScript</option>
+              <option>Infographie</option>
+              <option>Marketing digital</option>
+              <option>Cybersécurité</option>
+              <option>Bureautique</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message (optionnel)</label>
+            <textarea rows="2" placeholder="Votre message ..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary"><i class="fas fa-paper-plane"></i> Envoyer la demande</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- FAQ INTERACTIVE -->
+    <section>
+      <div class="section-title">
+        <i class="fas fa-circle-question"></i> FAQ interactive
+      </div>
+      <div class="faq-list" id="faqContainer">
+        <div class="faq-item active">
+          <div class="faq-question"><span>Quelles sont les prérequis ?</span> <i class="fas fa-chevron-down"></i></div>
+          <div class="faq-answer">Aucun prérequis spécifique, nos formations sont accessibles aux débutants comme aux initiés.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question"><span>Les formations sont-elles certifiantes ?</span> <i class="fas fa-chevron-down"></i></div>
+          <div class="faq-answer">Oui, chaque formation délivre une attestation de compétences et un certificat Digital Academy.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question"><span>Peut-on suivre les cours à distance ?</span> <i class="fas fa-chevron-down"></i></div>
+          <div class="faq-answer">Oui, toutes nos formations sont disponibles en présentiel ou à distance (visioconférence).</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question"><span>Quels sont les modes de paiement ?</span> <i class="fas fa-chevron-down"></i></div>
+          <div class="faq-answer">Paiement en ligne, virement ou chèque. Des facilités de paiement sont possibles.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <i class="fas fa-graduation-cap"></i> Digital Academy · Centre de formation · 2026
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      // 1. Données des formations (avec durée et prix)
+      const formations = [
+        { name: 'HTML/CSS/JavaScript', icon: 'fa-code', desc: 'Maîtrisez le front-end moderne', duration: '8 semaines', price: '890 €' },
+        { name: 'Infographie', icon: 'fa-paintbrush', desc: 'Photoshop, Illustrator, design', duration: '6 semaines', price: '750 €' },
+        { name: 'Marketing digital', icon: 'fa-bullhorn', desc: 'SEO, réseaux, analytics', duration: '7 semaines', price: '820 €' },
+        { name: 'Cybersécurité', icon: 'fa-shield-halved', desc: 'Sécurité des réseaux et systèmes', duration: '10 semaines', price: '990 €' },
+        { name: 'Bureautique', icon: 'fa-file-pen', desc: 'Word, Excel, PowerPoint, Outlook', duration: '5 semaines', price: '490 €' }
+      ];
+
+      const grid = document.getElementById('formationGrid');
+      if (grid) {
+        grid.innerHTML = formations.map(f => `
+          <div class="formation-card">
+            <div class="formation-icon"><i class="fas ${f.icon}"></i></div>
+            <div class="formation-name">${f.name}</div>
+            <div class="formation-desc">${f.desc}</div>
+            <div class="formation-meta">
+              <span><i class="far fa-clock"></i> ${f.duration}</span>
+              <span><i class="fas fa-euro-sign"></i> ${f.price}</span>
+            </div>
+            <div class="badge-format"><i class="fas fa-video"></i> En ligne / présentiel</div>
+          </div>
+        `).join('');
+
+        // Mise à jour du compteur
+        const counterSpan = document.getElementById('formationCounter');
+        if (counterSpan) {
+          counterSpan.textContent = formations.length;
+        }
+      }
+
+      // 2. FAQ interactive (toggle)
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach(item => {
+        item.addEventListener('click', function(e) {
+          // on évite de fermer si on clique sur un lien mais on toggle
+          this.classList.toggle('active');
+        });
+      });
+
+      // 3. Gestion du formulaire (simple message)
+      const form = document.getElementById('inscriptionForm');
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          alert('✅ Votre demande d\'inscription a été envoyée ! Un conseiller vous recontactera.');
+          this.reset();
+        });
+      }
+
+      // 4. petit bonus : le compteur est déjà affiché, mais on le double-check
+      // tout est ok.
+    })();
+  </script>
+</body>
+</html>
